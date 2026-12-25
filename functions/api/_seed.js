@@ -1,0 +1,178 @@
+/* First start only: tools list + users. After that, change everything in Control Room
+   (TOOL OPTIONS = tools, USERS = people). */
+export const SEED_TOOLS = { tools: [
+ {
+  "name": "List Search 1 V54.0.7",
+  "file": "List_Search_1_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Two columns to fill, the rest comes itself.",
+  "add": true
+ },
+ {
+  "name": "Quick Search 2 V54.0.7",
+  "file": "Quick_Search_2_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Click a row, see the address card.",
+  "add": true
+ },
+ {
+  "name": "Quick Search 3 V54.0.7",
+  "file": "Quick_Search_3_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Search on the left, address type ticks.",
+  "add": true
+ },
+ {
+  "name": "List Search 4 V54.0.7",
+  "file": "List_Search_4_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Click a row, see the address card on the right.",
+  "add": true
+ },
+ {
+  "name": "Quick Search 5 V54.0.7",
+  "file": "Quick_Search_5_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Every address on its own card.",
+  "add": true
+ },
+ {
+  "name": "List Search 6 V54.0.7",
+  "file": "List_Search_6_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Big crystal buttons and live counts on the left.",
+  "add": true
+ },
+ {
+  "name": "Quick Search 7 V54.0.7",
+  "file": "Quick_Search_7_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "One box, results under each city.",
+  "add": true
+ },
+ {
+  "name": "List Search 8 V54.0.7",
+  "file": "List_Search_8_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Three steps: paste, search, check.",
+  "add": true
+ },
+ {
+  "name": "Quick Search 9 V54.0.7",
+  "file": "Quick_Search_9_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Map on the right, list on the left.",
+  "add": true
+ },
+ {
+  "name": "List Search 10 V54.0.7",
+  "file": "List_Search_10_V54.0.7.xlsm",
+  "status": "live",
+  "lock": "24H",
+  "icon": "",
+  "tags": "",
+  "desc": "Buttons on the right, rows to check first.",
+  "add": true
+ }
+] };
+
+export const SEED_VER = 'as54-2';
+/* old hub list: taken off once */
+export const SEED_REMOVE = ['klal10', 'b107', 'stomar9', 'srawat8', 'syadav75', 'skumar31'];
+/* DBM team: one line = one person. role: Employee / SME / Manager / Admin.
+   After adding people here change SEED_VER above (as54-3, as54-4 ...) so the live link takes them. */
+export const SEED_USERS = { users: [
+  {"msid": "aranja14", "name": "AKSHAY", "id": "001328467", "pcname": "", "role": "Admin", "active": true},
+  {"msid": "djc", "name": "DEEKSHITH J C", "id": "002187973", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "rkb", "name": "RITHESH K B", "id": "001276016", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "km78", "name": "KAUSHIK M", "id": "002317363", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "prachana", "name": "RACHANA P R", "id": "001484309", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ppatil31", "name": "PRADEEP PATIL", "id": "001489705", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "nsc", "name": "NITHYA S C", "id": "002134173", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "dnaraya5", "name": "DEEPA N", "id": "001074413", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ps66", "name": "PRAVEEN KUMAR S", "id": "002127020", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "cdm", "name": "CHANDANA D M", "id": "002063674", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "sbh1", "name": "SOWMYA B H", "id": "001183787", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "rraghav8", "name": "RAGHAVAN R", "id": "001437417", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "apyati", "name": "ASHWINI PYATI", "id": "002304272", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ag15", "name": "ANIL KUMAR G", "id": "001323710", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "skum1543", "name": "SHAKTHI KUMAR A", "id": "002017893", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ps128", "name": "PERIANAYAGAM S", "id": "900001110", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "vr64", "name": "VARUN K R", "id": "002246479", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "hv5", "name": "HEMAVATHI V", "id": "001494526", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ksb1", "name": "KAVAYA S B", "id": "002294518", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "snagapp1", "name": "SIVASANKAR NAGAPPANAIDU", "id": "001281312", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "shariva2", "name": "HARIVARDHAN SHAMBA", "id": "002051935", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ahp", "name": "ANUSHA HP", "id": "002054164", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "bpavith1", "name": "PAVITHRA B", "id": "002122651", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "skarth33", "name": "SIRISATI KARTHIK", "id": "002147032", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "hballwa", "name": "HUSSAIN BAILWAD", "id": "000791253", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "vp46", "name": "VINODH KUMAR P", "id": "002170968", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "a1056", "name": "AMAR", "id": "001182207", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "smamatha", "name": "SADDA MAMATHA", "id": "001483772", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "cjk", "name": "CHARAN KUMAR J K", "id": "001489665", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "akuma427", "name": "ANKUR KUMAR", "id": "001215047", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "se31", "name": "SINDU E", "id": "002194027", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "md4", "name": "MANIKANDAN DHANAKOTTI", "id": "0000791171", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ngr1", "name": "NAVEEN KUMAR G R", "id": "001252783", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ds3", "name": "DEVARAJ S", "id": "001264348", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "schand72", "name": "SRIKANTH SHASTRY C", "id": "001420681", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "bt8", "name": "BASHKAR T", "id": "002187968", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "pn29", "name": "PUSHPALATHA N", "id": "002193534", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "lc9", "name": "LISA C Z", "id": "002326829", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "sm206", "name": "SUNITHA M", "id": "002053193", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "rms6", "name": "RAHUL M S", "id": "002051844", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "s15", "name": "CHANDANA S", "id": "002007318", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "dkuma148", "name": "DHANANJAY KUMAR", "id": "001175350", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "dnanjapp", "name": "DHANALAKSHMI N", "id": "000898479", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ms17", "name": "MAMATHA S", "id": "001264330", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "lpradhan", "name": "LISA PRADHAN", "id": "001264333", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "pvanith2", "name": "VANITHA P", "id": "002170621", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "bsanabam", "name": "SANABAM BONNEY SINGH", "id": "001319520", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "npongene", "name": "NUKSHIMENLA PONGENER", "id": "001248112", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "pkuma279", "name": "PRADEEP KUMAR", "id": "001189014", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "rs72", "name": "RAHUL S", "id": "002146372", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "rsiddara", "name": "RAMYA S", "id": "001334296", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "gr23", "name": "GANESH B R", "id": "002122663", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "jhentinl", "name": "JOSHUA HENTINLAL", "id": "002194000", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ps119", "name": "POORVIKA S", "id": "002294528", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "odivya", "name": "DIVYA ORUGANTI", "id": "002127047", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ymehra1", "name": "YASH MEHRA", "id": "002246441", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "szabiul", "name": "SHAIK ZABIULLA", "id": "000791252", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "vprachet", "name": "VUDUTHABOINA PRACHETAN", "id": "002010048", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "bpavan1", "name": "BIRADAR PAVAN", "id": "002013509", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "scharan3", "name": "CHARAN S S", "id": "001184225", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "ppapolu1", "name": "PAPOLU KUMAR", "id": "001163054", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "hmanchal", "name": "MANCHALA HEMALATHA", "id": "001420665", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "sms9", "name": "SUBRAMANYA SHARMA M S", "id": "002005127", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "jdatta1", "name": "JYOTHI DATTA", "id": "000898496", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "yn5", "name": "YOGARAGHAVENDRA", "id": "", "pcname": "", "role": "Employee", "active": true},
+  {"msid": "kkr2", "name": "KAVYA K R", "id": "002134151", "pcname": "", "role": "Employee", "active": true}
+] };

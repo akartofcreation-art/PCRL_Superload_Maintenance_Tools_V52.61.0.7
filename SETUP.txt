@@ -1,0 +1,36 @@
+TOOLS HUB 3 V54.0.7  ·  OPTUM · Alpha NextGen Eclipse
+=====================================================================
+Ek link, 10 Excel LIVE. Kisi bhi jagah Excel ki jagah kisi tool ka link bhi laga sakte ho.
+
+STEP 1 · GITHUB
+  Naya PRIVATE repo banao: tools-hub-3-v54.0.7
+  Is folder ki SAARI files/folders usme daalo (index.html, css, js, img, fonts, functions, api, template ...).
+
+STEP 2 · CONTROL ROOM -> CLOUD & DATA -> DEPLOY
+  Repo: naya repo · Hosting: Cloudflare · Database: Neon (NAYA project). DEPLOY dabao.
+
+STEP 3 · CONTROL_KEY
+  Control Room -> TOOLS & LINKS -> naya project: naam "TOOLS HUB 3", link = naya link, key = lambi key (12+ letters).
+  Wahi key: Cloudflare -> project -> Settings -> Variables and Secrets -> CONTROL_KEY (Secret). Phir REDEPLOY.
+
+STEP 4 · ADMIN KA PEHLA LOGIN
+  aranja14 + password = CONTROL_KEY, phir turant apna alag password (8+ letters).
+
+STEP 5 · ACCESS
+  Shuru me kisi user ka koi tool khula nahi hai. Control Room -> USERS -> tool ka column ON = khula, OFF = Access denied + Request access.
+
+EXCEL ME BADLAV (coding nahi)
+  1) GitHub ke template folder se Excel download karke apne PC par kholo (master copy sirf aranja14 par khulti hai).
+  2) Sheet "Setup": tool ka naam, version, line aur 9 headings yahan badlo. Heading 1 aur 2 me kitne digit chahiye, wo bhi (0 = kuch bhi text).
+  3) Sheet "Data": apni list row 2 se paste karo (8 column, Setup ki headings ke hisaab se). Search isi list se chalta hai.
+  4) Tool wali sheet par click karke dekho, Ctrl+S, phir file wapas template folder me daalo.
+  Users ko "Setup" aur "Data" nahi dikhti. Header aur buttons lock hain.
+
+NAYA TOOL JODNA: Control Room -> TOOL OPTIONS -> us Tool ki row
+  Excel: file template folder me daalo · FILE = file ka naam · STATUS = LIVE · EXCEL LOCK = 24H (mera banaya Excel) ya NONE (koi bhi aam Excel, bina lock).
+  Link:  FILE = poora https:// link · STATUS = LIVE.
+  File ka naam badlo to TOOL OPTIONS me FILE me bhi wahi naya naam likho. Users ko dikhne wala naam NAME me hai.
+
+SETTINGS (TOOL OPTIONS): copy ke ghante (24) · Ctrl+C ALLOWED / BLOCKED · auto sign-out · portal kab tak (2050-12-31) · downloads ON / PAUSED ·
+  one-click login ke din (30) · forgot password · request access.
+EXCEL ADMIN: Ctrl+Shift+U = unlock, Ctrl+Shift+L = lock. VBA password = Rate Extract Excel wala hi.
