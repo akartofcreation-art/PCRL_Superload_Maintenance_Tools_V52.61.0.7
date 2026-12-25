@@ -1,11 +1,11 @@
-/* ===== OPTUM · Alpha NextGen Eclipse · PCRL SUPERLOAD MAINTENANCE TOOLS V7.0.7 · server =====
+/* ===== OPTUM · Alpha NextGen Eclipse · PCRL SUPERLOAD MAINTENANCE TOOLS V52.61.0.7 · server =====
    One link, up to 10 protected Excel tools. Data on Neon (DATABASE_URL).
    Users, passwords, PC lock, loudspeaker, tools list, settings and every download log:
    Control Room V7.7.7 (CONTROL_KEY). Nothing to change in this file. */
 import { neon } from './_neon.js';
 import { SEED_TOOLS, SEED_USERS, SEED_VER, SEED_REMOVE } from './_seed.js';
 
-const VER = 'V7.0.7';
+const VER = 'V52.61.0.7';
 const TITLE = 'PCRL SUPERLOAD MAINTENANCE TOOLS';
 const ROLES = ['Employee', 'SME', 'Manager', 'Admin'];
 const SLOTS = 10;
@@ -79,6 +79,11 @@ async function cfg() {
   }
   /* tools added to _seed.js later (e.g. Mass Maintenance): put each missing one once in the first free place */
   let addT = false;
+  /* the Excel got a new version: same place, same people, new file (a name you changed yourself stays) */
+  for (const st of (SEED_TOOLS.tools || [])) {
+    const o = st.was && c.tools.find(x => st.was.includes(x.file));
+    if (o) { o.file = st.file; if (st.wasName.includes(o.name)) o.name = st.name; c.addT = (c.addT || []).concat(st.file); addT = true; }
+  }
   for (const st of (SEED_TOOLS.tools || [])) {
     if (!st.file || !st.add || (c.addT || []).includes(st.file)) continue;
     if (!c.tools.some(x => x.file === st.file)) { const i = c.tools.findIndex(x => !x.file); if (i >= 0) c.tools[i] = Object.assign(blankSlot(), st); }

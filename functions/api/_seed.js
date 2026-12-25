@@ -2,8 +2,10 @@
    (TOOL OPTIONS = tools, USERS = people). */
 export const SEED_TOOLS = { tools: [
  {
-  "name": "List Search 1 V54.0.7",
-  "file": "List_Search_1_V54.0.7.xlsm",
+  "name": "List Search 1 V52.0.7",
+  "file": "List_Search_1_V52.0.7.xlsm",
+  "was": ["List_Search_1_V54.0.7.xlsm", "List_Search_1_V73.0.7.xlsm"],
+  "wasName": ["List Search 1 V54.0.7", "List Search 1 V73.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -12,8 +14,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "Quick Search 2 V54.0.7",
-  "file": "Quick_Search_2_V54.0.7.xlsm",
+  "name": "Quick Search 2 V53.0.7",
+  "file": "Quick_Search_2_V53.0.7.xlsm",
+  "was": ["Quick_Search_2_V54.0.7.xlsm", "Quick_Search_2_V74.0.7.xlsm"],
+  "wasName": ["Quick Search 2 V54.0.7", "Quick Search 2 V74.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -24,6 +28,8 @@ export const SEED_TOOLS = { tools: [
  {
   "name": "Quick Search 3 V54.0.7",
   "file": "Quick_Search_3_V54.0.7.xlsm",
+  "was": ["Quick_Search_3_V75.0.7.xlsm"],
+  "wasName": ["Quick Search 3 V75.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -32,8 +38,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "List Search 4 V54.0.7",
-  "file": "List_Search_4_V54.0.7.xlsm",
+  "name": "List Search 4 V55.0.7",
+  "file": "List_Search_4_V55.0.7.xlsm",
+  "was": ["List_Search_4_V54.0.7.xlsm", "List_Search_4_V76.0.7.xlsm"],
+  "wasName": ["List Search 4 V54.0.7", "List Search 4 V76.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -42,8 +50,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "Quick Search 5 V54.0.7",
-  "file": "Quick_Search_5_V54.0.7.xlsm",
+  "name": "Quick Search 5 V56.0.7",
+  "file": "Quick_Search_5_V56.0.7.xlsm",
+  "was": ["Quick_Search_5_V54.0.7.xlsm", "Quick_Search_5_V77.0.7.xlsm"],
+  "wasName": ["Quick Search 5 V54.0.7", "Quick Search 5 V77.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -52,8 +62,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "List Search 6 V54.0.7",
-  "file": "List_Search_6_V54.0.7.xlsm",
+  "name": "List Search 6 V57.0.7",
+  "file": "List_Search_6_V57.0.7.xlsm",
+  "was": ["List_Search_6_V54.0.7.xlsm", "List_Search_6_V78.0.7.xlsm"],
+  "wasName": ["List Search 6 V54.0.7", "List Search 6 V78.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -62,8 +74,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "Quick Search 7 V54.0.7",
-  "file": "Quick_Search_7_V54.0.7.xlsm",
+  "name": "Quick Search 7 V58.0.7",
+  "file": "Quick_Search_7_V58.0.7.xlsm",
+  "was": ["Quick_Search_7_V54.0.7.xlsm", "Quick_Search_7_V79.0.7.xlsm"],
+  "wasName": ["Quick Search 7 V54.0.7", "Quick Search 7 V79.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -72,8 +86,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "List Search 8 V54.0.7",
-  "file": "List_Search_8_V54.0.7.xlsm",
+  "name": "List Search 8 V59.0.7",
+  "file": "List_Search_8_V59.0.7.xlsm",
+  "was": ["List_Search_8_V54.0.7.xlsm", "List_Search_8_V80.0.7.xlsm"],
+  "wasName": ["List Search 8 V54.0.7", "List Search 8 V80.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -82,8 +98,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "Quick Search 9 V54.0.7",
-  "file": "Quick_Search_9_V54.0.7.xlsm",
+  "name": "Quick Search 9 V60.0.7",
+  "file": "Quick_Search_9_V60.0.7.xlsm",
+  "was": ["Quick_Search_9_V54.0.7.xlsm", "Quick_Search_9_V81.0.7.xlsm"],
+  "wasName": ["Quick Search 9 V54.0.7", "Quick Search 9 V81.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
@@ -92,8 +110,10 @@ export const SEED_TOOLS = { tools: [
   "add": true
  },
  {
-  "name": "List Search 10 V54.0.7",
-  "file": "List_Search_10_V54.0.7.xlsm",
+  "name": "List Search 10 V61.0.7",
+  "file": "List_Search_10_V61.0.7.xlsm",
+  "was": ["List_Search_10_V54.0.7.xlsm", "List_Search_10_V82.0.7.xlsm"],
+  "wasName": ["List Search 10 V54.0.7", "List Search 10 V82.0.7"],
   "status": "live",
   "lock": "24H",
   "icon": "",
