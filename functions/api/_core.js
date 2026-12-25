@@ -1,12 +1,12 @@
-/* ===== OPTUM · Alpha NextGen Eclipse · TOOLS HUB 3 V54.0.7 · server =====
+/* ===== OPTUM · Alpha NextGen Eclipse · PCRL SUPERLOAD MAINTENANCE TOOLS V7.0.7 · server =====
    One link, up to 10 protected Excel tools. Data on Neon (DATABASE_URL).
    Users, passwords, PC lock, loudspeaker, tools list, settings and every download log:
    Control Room V7.7.7 (CONTROL_KEY). Nothing to change in this file. */
 import { neon } from './_neon.js';
 import { SEED_TOOLS, SEED_USERS, SEED_VER, SEED_REMOVE } from './_seed.js';
 
-const VER = 'V54.0.7';
-const TITLE = 'TOOLS HUB 3';
+const VER = 'V7.0.7';
+const TITLE = 'PCRL SUPERLOAD MAINTENANCE TOOLS';
 const ROLES = ['Employee', 'SME', 'Manager', 'Admin'];
 const SLOTS = 10;
 const ST = ['live', 'soon', 'off'];
@@ -64,7 +64,7 @@ function fixTools(t) {
 async function cfg() {
   if (CFG && Date.now() - CFGAT < 15000) return CFG;
   let c = J(await kget('cfg'));
-  if (!c) { c = { users: (SEED_USERS.users || []).map(u => Object.assign({}, u)), ann: { on: true, text: 'Welcome to Tools Hub 3. Each downloaded Excel works for 24 hours.' }, opt: {}, tools: fixTools(SEED_TOOLS.tools) }; await kset('cfg', JSON.stringify(c)); }
+  if (!c) { c = { users: (SEED_USERS.users || []).map(u => Object.assign({}, u)), ann: { on: true, text: 'Welcome to PCRL Superload Maintenance Tools. Each downloaded Excel works for 24 hours.' }, opt: {}, tools: fixTools(SEED_TOOLS.tools) }; await kset('cfg', JSON.stringify(c)); }
   c.opt = c.opt || {}; c.tools = fixTools(c.tools); c.users = c.users || [];
   /* new users in _seed.js (SEED_VER changed): add the missing ones once, fill an empty PC NAME */
   if (SEED_VER && c.seedV !== SEED_VER) {
