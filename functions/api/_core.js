@@ -64,7 +64,7 @@ function fixTools(t) {
 async function cfg() {
   if (CFG && Date.now() - CFGAT < 15000) return CFG;
   let c = J(await kget('cfg'));
-  if (!c) { c = { users: (SEED_USERS.users || []).map(u => Object.assign({}, u)), ann: { on: true, text: 'Welcome to PCRL Superload Maintenance Tools. Each downloaded Excel works for 24 hours.' }, opt: {}, tools: fixTools(SEED_TOOLS.tools) }; await kset('cfg', JSON.stringify(c)); }
+  if (!c) { c = { users: (SEED_USERS.users || []).map(u => Object.assign({}, u)), ann: { on: true, text: 'Welcome to PCRL Superload Maintenance Tools. Each downloaded Excel works for 12 hours.' }, opt: {}, tools: fixTools(SEED_TOOLS.tools) }; await kset('cfg', JSON.stringify(c)); }
   c.opt = c.opt || {}; c.tools = fixTools(c.tools); c.users = c.users || [];
   /* new users in _seed.js (SEED_VER changed): add the missing ones once, fill an empty PC NAME */
   if (SEED_VER && c.seedV !== SEED_VER) {
@@ -77,12 +77,18 @@ async function cfg() {
     }
     c.seedV = SEED_VER; await kset('cfg', JSON.stringify(c));
   }
+  /* 24 hours -> 12 hours: once on the live link, after that Control Room -> TOOL OPTIONS decides */
+  if (!c.h12) {
+    c.h12 = 1; c.opt.hours = 12;
+    if (c.ann && c.ann.text) c.ann.text = String(c.ann.text).replace(/\b24 hours\b/gi, '12 hours');
+    await kset('cfg', JSON.stringify(c));
+  }
   /* tools added to _seed.js later (e.g. Mass Maintenance): put each missing one once in the first free place */
   let addT = false;
   /* the Excel got a new version: same place, same people, new file (a name you changed yourself stays) */
   for (const st of (SEED_TOOLS.tools || [])) {
     const o = st.was && c.tools.find(x => st.was.includes(x.file));
-    if (o) { o.file = st.file; if (st.wasName.includes(o.name)) o.name = st.name; c.addT = (c.addT || []).concat(st.file); addT = true; }
+    if (o) { o.file = st.file; if (st.force || st.wasName.includes(o.name)) o.name = st.name; if (st.force) o.desc = st.desc; c.addT = (c.addT || []).concat(st.file); addT = true; }
   }
   for (const st of (SEED_TOOLS.tools || [])) {
     if (!st.file || !st.add || (c.addT || []).includes(st.file)) continue;
@@ -95,7 +101,7 @@ async function cfg() {
 let BULK = false, BDEL = []; /* true while SAVE ALL runs: written once at the end */
 const saveCfg = (c) => { CFG = c; CFGAT = Date.now(); return BULK ? Promise.resolve() : kset('cfg', JSON.stringify(c)); };
 const rules = (c) => ({
-  hours: +c.opt.hours || 24, idle: +c.opt.idle || 120, copy: !!c.opt.copy, till: c.opt.till || '2050-12-31',
+  hours: +c.opt.hours || 12, idle: +c.opt.idle || 120, copy: !!c.opt.copy, till: c.opt.till || '2050-12-31',
   dl: c.opt.dl !== undefined ? !!c.opt.dl : true, logDays: +c.opt.logDays || 365,
   quick: c.opt.quick != null ? Math.max(0, Math.min(90, +c.opt.quick || 0)) : 30, selfreset: c.opt.selfreset !== false, join: c.opt.join !== false,
   cont: { n: c.opt.cname || CONT0.n, m: c.opt.cmail != null ? c.opt.cmail : CONT0.m }
@@ -429,13 +435,13 @@ const A = {
       { k: 'selfreset', n: 'FORGOT PASSWORD (MSID + EMP ID, OWN PC)', t: 'bool', on: 'ON', off: 'OFF' },
       { k: 'join', n: 'REQUEST ACCESS BUTTON', t: 'bool', on: 'ON', off: 'OFF' },
       { g: '🧰 TOOLS ON THE HUB (10 places)' },
-      { t: 'grid', note: 'LIVE = users see and open it · SOON = shown as Coming soon · OFF = hidden. FILE = the Excel name inside the template folder on GitHub OR a full https:// link of another tool. EXCEL LOCK: 24H = needs an Excel made for this hub, NONE = any Excel is sent as it is, with no lock. NAME = what users see and the name the Excel is saved with.',
+      { t: 'grid', note: 'LIVE = users see and open it · SOON = shown as Coming soon · OFF = hidden. FILE = the Excel name inside the template folder on GitHub OR a full https:// link of another tool. EXCEL LOCK: 24H = locked copy (hours as set above), needs an Excel made for this hub, NONE = any Excel is sent as it is, with no lock. NAME = what users see and the name the Excel is saved with.',
         cols: ['NAME (saved as)', 'EXCEL FILE (template folder) OR https:// LINK', 'STATUS', 'EXCEL LOCK', 'SHORT DESCRIPTION', 'TAGS', 'ICON'],
         rows: c.tools.map((t, i) => ({ n: 'Tool ' + (i + 1), cells: [cell(i, 'name', 'text', 26), cell(i, 'file', 'text', 30), cell(i, 'status', 'sel', 8, ST), cell(i, 'lock', 'sel', 7, ['24H', 'NONE']), cell(i, 'desc', 'text', 40), cell(i, 'tags', 'text', 18), cell(i, 'icon', 'text', 5)] })) }] };
   },
   async toolSet(p) {
     const { c, u } = await admin(p); const v = p.vals || {};
-    if (v.hours != null) c.opt.hours = Math.max(1, Math.min(720, Math.round(+v.hours) || 24));
+    if (v.hours != null) c.opt.hours = Math.max(1, Math.min(720, Math.round(+v.hours) || 12));
     if (v.copy != null) c.opt.copy = !!v.copy;
     if (v.idle != null) c.opt.idle = Math.max(5, Math.min(480, Math.round(+v.idle) || 120));
     if (v.till != null) { if (!/^\d{4}-\d{2}-\d{2}$/.test(String(v.till))) throw E('PORTAL WORKS TILL: use YYYY-MM-DD'); c.opt.till = String(v.till); }
