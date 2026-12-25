@@ -1,4 +1,4 @@
-/* ===== OPTUM · Alpha NextGen Eclipse · TOOLS HUB 3 V54.0.7 · page =====
+/* ===== OPTUM · Alpha NextGen Eclipse · PCRL SUPERLOAD MAINTENANCE TOOLS V7.0.7 · page =====
    Sign in (MSID or EMP ID) → live tools → download a protected 24-hour Excel copy.
    Everything the Admin changes is done in Control Room V7.7.7. */
 (() => {
@@ -164,7 +164,7 @@ const initials = (t) => (t.icon || t.name.replace(/v?\d+(\.\d+)*/gi, '').split(/
 function showApp() {
   $('#vLogin').hidden = true; $('#vApp').hidden = false;
   spk(ME.ann); contact(ME.contact); IDLE = ME.idle || 120; LAST = Date.now();
-  try { if (window.ULTRON && ULTRON.user) ULTRON.user({ msid: ME.user.msid, name: ME.user.name, id: ME.user.id || '', tool: 'TOOLS HUB 3' }); } catch (e) {}
+  try { if (window.ULTRON && ULTRON.user) ULTRON.user({ msid: ME.user.msid, name: ME.user.name, id: ME.user.id || '', tool: 'PCRL SUPERLOAD MAINTENANCE TOOLS' }); } catch (e) {}
   $('#bPw').hidden = false;
   const u = ME.user, first = (u.name || u.msid).split(/\s+/)[0];
   const nice = first.charAt(0) + first.slice(1).toLowerCase();
