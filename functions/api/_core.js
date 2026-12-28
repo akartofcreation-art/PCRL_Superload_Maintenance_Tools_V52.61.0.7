@@ -35,15 +35,16 @@ async function init(env) {
   ENV = env || {}; const url = ENV.DATABASE_URL || ENV.POSTGRES_URL || ENV.NEON_DATABASE_URL || '';
   if (!url) throw E('DATABASE_URL is not set in the hosting settings.', 500);
   if (!SQL || url !== URL0) { SQL = neon(url); URL0 = url; READY = null; }
-  if (!READY) READY = (async () => {
+  if (READY) return; /* only the word "done" is shared between requests: Cloudflare drops a job that belongs to a finished request */
+  await (async () => {
     const r = await q("SELECT to_regclass('public.as54_log') AS t");
     if (r[0] && r[0].t) return;
     await q('CREATE TABLE IF NOT EXISTS as54_kv (k text PRIMARY KEY, v text NOT NULL, exp timestamptz)');
     await q('CREATE TABLE IF NOT EXISTS as54_hash (k text NOT NULL, f text NOT NULL, v text NOT NULL, PRIMARY KEY (k, f))');
     await q('CREATE TABLE IF NOT EXISTS as54_log (id bigserial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), u text, a text, d text, pc text)');
     await q('CREATE INDEX IF NOT EXISTS as54_log_at ON as54_log (at)');
-  })().catch(e => { READY = null; throw e; });
-  await READY;
+  })();
+  READY = true;
 }
 const kget = async (k) => { const r = await q('SELECT v FROM as54_kv WHERE k = $1 AND (exp IS NULL OR exp > now())', [k]); return r[0] ? r[0].v : null; };
 const kset = (k, v, sec) => q('INSERT INTO as54_kv (k, v, exp) VALUES ($1, $2, CASE WHEN $3::int > 0 THEN now() + ($3::int * interval \'1 second\') ELSE NULL END) ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v, exp = EXCLUDED.exp', [k, String(v), sec ? Math.floor(sec) : 0]);

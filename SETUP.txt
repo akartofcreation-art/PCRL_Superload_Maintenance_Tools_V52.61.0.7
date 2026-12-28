@@ -1,36 +1,24 @@
-TOOLS HUB 3 V54.0.7  ·  OPTUM · Alpha NextGen Eclipse
+PCRL SUPERLOAD MAINTENANCE TOOLS V52.61.0.7  ·  OPTUM · Alpha NextGen Eclipse
 =====================================================================
-Ek link, 10 Excel LIVE. Kisi bhi jagah Excel ki jagah kisi tool ka link bhi laga sakte ho.
+One link, 10 Excel places (V52.0.7 to V61.0.7). A place can also hold a link to another tool.
 
-STEP 1 · GITHUB
-  Naya PRIVATE repo banao: tools-hub-3-v54.0.7
-  Is folder ki SAARI files/folders usme daalo (index.html, css, js, img, fonts, functions, api, template ...).
+NORMAL UPDATE
+  Put the changed files into the GitHub repo (same folders, replace). Cloudflare deploys by itself.
 
-STEP 2 · CONTROL ROOM -> CLOUD & DATA -> DEPLOY
-  Repo: naya repo · Hosting: Cloudflare · Database: Neon (NAYA project). DEPLOY dabao.
+SECRETS (Cloudflare > project > Settings > Variables and Secrets)
+  DATABASE_URL = the Neon address of this tool      CONTROL_KEY = the same key as in Ultron > TOOLS & LINKS (12+ letters)
 
-STEP 3 · CONTROL_KEY
-  Control Room -> TOOLS & LINKS -> naya project: naam "TOOLS HUB 3", link = naya link, key = lambi key (12+ letters).
-  Wahi key: Cloudflare -> project -> Settings -> Variables and Secrets -> CONTROL_KEY (Secret). Phir REDEPLOY.
+ACCESS
+  Ultron > USERS > the column of the tool: ON = open, OFF = Access denied + Request access.
 
-STEP 4 · ADMIN KA PEHLA LOGIN
-  aranja14 + password = CONTROL_KEY, phir turant apna alag password (8+ letters).
+CHANGE AN EXCEL (no coding)
+  1) Download it from the template folder on GitHub and open it on the Admin PC.
+  2) Change it, save it, and put it back into the template folder with the same name.
+  3) A new file name must also be written in Ultron > TOOL OPTIONS > FILE.
 
-STEP 5 · ACCESS
-  Shuru me kisi user ka koi tool khula nahi hai. Control Room -> USERS -> tool ka column ON = khula, OFF = Access denied + Request access.
+ADD A TOOL: Ultron > TOOL OPTIONS > the row of the place
+  Excel: put the file into template, FILE = file name, STATUS = LIVE.      Link: FILE = full https:// link, STATUS = LIVE.
+  Users see the text of NAME.
 
-EXCEL ME BADLAV (coding nahi)
-  1) GitHub ke template folder se Excel download karke apne PC par kholo (master copy sirf aranja14 par khulti hai).
-  2) Sheet "Setup": tool ka naam, version, line aur 9 headings yahan badlo. Heading 1 aur 2 me kitne digit chahiye, wo bhi (0 = kuch bhi text).
-  3) Sheet "Data": apni list row 2 se paste karo (8 column, Setup ki headings ke hisaab se). Search isi list se chalta hai.
-  4) Tool wali sheet par click karke dekho, Ctrl+S, phir file wapas template folder me daalo.
-  Users ko "Setup" aur "Data" nahi dikhti. Header aur buttons lock hain.
-
-NAYA TOOL JODNA: Control Room -> TOOL OPTIONS -> us Tool ki row
-  Excel: file template folder me daalo · FILE = file ka naam · STATUS = LIVE · EXCEL LOCK = 24H (mera banaya Excel) ya NONE (koi bhi aam Excel, bina lock).
-  Link:  FILE = poora https:// link · STATUS = LIVE.
-  File ka naam badlo to TOOL OPTIONS me FILE me bhi wahi naya naam likho. Users ko dikhne wala naam NAME me hai.
-
-SETTINGS (TOOL OPTIONS): copy ke ghante (24) · Ctrl+C ALLOWED / BLOCKED · auto sign-out · portal kab tak (2050-12-31) · downloads ON / PAUSED ·
-  one-click login ke din (30) · forgot password · request access.
-EXCEL ADMIN: Ctrl+Shift+U = unlock, Ctrl+Shift+L = lock. VBA password = Rate Extract Excel wala hi.
+SETTINGS (TOOL OPTIONS): hours a copy works, Ctrl+C, auto sign-out, end date, downloads on or paused, one-click login days,
+  forgot password, request access.
